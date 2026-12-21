@@ -109,7 +109,7 @@ export const CategoriesChart: React.FC<CategoriesChartProps> = ({
       ...defaultInsightParams,
       beginDate,
       endDate,
-      totalMonths: selectedMonth ? 7 : 0,
+      totalMonths: selectedMonth ? 7 : 12, // when month is not selected, return for a year
       topExpenses: topExpenses,
     }),
     [beginDate, endDate, selectedMonth, topExpenses],
