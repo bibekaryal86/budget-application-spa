@@ -25,7 +25,7 @@ export default defineConfig({
     open: false,
     cors: true,
     proxy: {
-      '/auth/api': {
+      '/api/auth': {
         target: 'http://localhost:7201',
         changeOrigin: true,
         secure: false,

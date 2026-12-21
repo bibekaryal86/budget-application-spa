@@ -1,7 +1,7 @@
 dispatch:
+  - url: "*/api/auth/*"
+    service: api
   - url: "*/api/*"
-    service: backend
-  - url: "*/auth/api/*"
-    service: backend
+    service: api
   - url: "*/*"
     service: default
