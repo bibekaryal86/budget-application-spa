@@ -155,7 +155,16 @@ The frontend will be served at `http://localhost:7101`.
 
 **Deploy to GCP App Engine**
 
-This should be coordinated with budget-application to deploy in same app-engine container
+This should be coordinated with budget-application to deploy in same app-engine container.
+
+Create the jar file from the budget-application app and copy to gcp/backend directory.
+
+1. `npm run build`
+2. `npm run gcp:prepare`
+3. `gcloud init`
+4. `gcloud app deploy gcp/backend/app.yaml`
+5. `gcloud app deploy gcp/frontend/app.yaml`
+6. `gcloud app deploy gcp/dispatch.yaml`
 
 ### Things to do:
 

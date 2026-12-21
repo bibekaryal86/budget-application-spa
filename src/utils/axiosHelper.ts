@@ -3,7 +3,7 @@ import type { RequestConfig } from '@types'
 import axios, { AxiosError, type AxiosInstance, type AxiosResponse } from 'axios'
 
 const BASE_URL = '/api'
-const BASE_URL_AUTH = '/auth/api'
+const BASE_URL_AUTH = '/api/auth'
 const APP_ID = import.meta.env.VITE_PETSSVC_APPID || '0'
 const COMMON_HEADERS = {
   'Content-Type': 'application/json',

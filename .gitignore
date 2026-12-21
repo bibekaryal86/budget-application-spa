@@ -31,7 +31,8 @@ frontend/gcp/dist
 frontend/node_modules
 frontend/.vite
 
-gcp/backend/package-lock.json
+gcp/backend/app-credentials.yaml
+gcp/backend/*.jar
 gcp/frontend/dist
 gcp/frontend/package.json
 gcp/frontend/package-lock.json

@@ -12,7 +12,7 @@
     "prettier:write": "prettier --write .",
     "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
     "lint:fix": "eslint . --ext ts,tsx --fix",
-    "gcp:prepare": "rimraf gcp/dist && cpy 'frontend/dist/**' gcp/frontend/dist",
+    "gcp:prepare": "rimraf gcp/dist && cpy 'dist/**' gcp/frontend/dist",
     "update-deps": "ncu -u && npm install"
   },
   "dependencies": {
