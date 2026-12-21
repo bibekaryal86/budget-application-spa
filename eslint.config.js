@@ -12,14 +12,7 @@ import tseslint from 'typescript-eslint'
 
 export default defineConfig([
   // Global ignores
-  globalIgnores([
-    '**/dist/**',
-    '**/node_modules/**',
-    '**/coverage/**',
-    'frontend/.vite',
-    'frontend/vite.config.ts',
-    'eslint.config.js',
-  ]),
+  globalIgnores(['**/dist/**', '**/node_modules/**', '**/coverage/**', 'eslint.config.js', 'vite.config.ts']),
   // Shared TS/JS rules for entire repo
   {
     files: ['**/*.{ts,tsx,js}'],
@@ -38,12 +31,7 @@ export default defineConfig([
       },
       parser: tseslint.parser,
       parserOptions: {
-        project: [
-          './frontend/tsconfig.json',
-          './frontend/tsconfig.app.json',
-          './backend/tsconfig.json',
-          './backend/tsconfig.node.json',
-        ],
+        project: ['./tsconfig.json'],
         tsconfigRootDir: process.cwd(),
         ecmaFeatures: {
           jsx: true,
@@ -71,7 +59,7 @@ export default defineConfig([
 
   // FRONTEND OVERRIDES
   {
-    files: ['frontend/**/*.{ts,tsx,js}'],
+    files: ['**/*.{ts,tsx,js}'],
     extends: [
       react.configs.flat.recommended,
       reactHooks.configs.flat.recommended,
@@ -85,19 +73,6 @@ export default defineConfig([
     },
     rules: {
       'react/react-in-jsx-scope': 'off',
-    },
-  },
-
-  // BACKEND OVERRIDES
-  {
-    files: ['backend/**/*.{ts}'],
-    languageOptions: {
-      globals: {
-        ...globals.node,
-      },
-    },
-    rules: {
-      'no-process-env': 'off',
     },
   },
 ])

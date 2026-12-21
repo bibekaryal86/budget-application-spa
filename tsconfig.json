@@ -34,9 +34,6 @@
       "@utils": ["./src/utils/index.ts"]
     }
   },
-  "include": [
-    "src"
-  ],
-  "exclude": [
-    "frontend/dist", "node_modules"]
+  "include": ["src"],
+  "exclude": ["dist", "node_modules"]
 }
