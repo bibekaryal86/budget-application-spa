@@ -3,11 +3,7 @@
 ## Overview
 
 A modern, responsive single-page application built with React and TypeScript for managing personal budget and expense
-tracking. The system consists of two components:
-
-- **Frontend SPA**: A React-based user interface for tracking budgets, expenses, and financial data
-- **Backend BFF (Backend for Frontend)**: A Node.js/Express proxy server that sits between the frontend and upstream
-  backend services, handling CORS and routing
+tracking. A React-based user interface for tracking budgets, expenses, and financial data
 
 This is the frontend for Budget Application [https://github.com/bibekaryal86/budget-application]
 
@@ -15,14 +11,10 @@ This is the frontend for Budget Application [https://github.com/bibekaryal86/bud
 
 ### Core Functionality
 
-- Platform Management: Create, read, update, and delete application platforms
-- Profile Management: Configure user profiles and their settings
-- Role Management: Define and assign user roles with specific permissions
-- Permission Management: Set granular access controls for system actions
-- Platform-Role-Permission (PRP) Assignments: Link permissions to roles across different platforms
-- Platform-Profile-Role (PPR) Assignments: Link profiles to roles across different platforms
-- History Tracking: View audit trails for all entities
-- Soft Delete Support: Recover deleted items with superuser privileges
+- Transactions: Manage financial transactions. These can be incomes, expenses and investments
+- Accounts: Manage bank accounts. Currently only Savings, Checkings and Credit Card accounts are supported
+- Budgets: Manage Monthly budgets
+- Insights: View transactions by categories, accounts and cash flows, and view aggregate data for months/years
 
 ### User Experience
 
@@ -37,11 +29,7 @@ This is the frontend for Budget Application [https://github.com/bibekaryal86/bud
 
 #### Backend BFF
 
-- Node.js with TypeScript for type-safe server-side code
-- Express.js 5 as the HTTP server framework
-- node-fetch for proxying requests to upstream services
-- CORS middleware for cross-origin request handling
-- nodemon for hot-reloading during development
+- This is a Java Budget Application [https://github.com/bibekaryal86/budget-application]
 
 #### Frontend Framework
 
@@ -79,27 +67,6 @@ This is the frontend for Budget Application [https://github.com/bibekaryal86/bud
 - Hot Module Replacement (HMR) for fast development cycles
 - Environment Configuration for different deployment stages
 - Build Optimization for production deployments
-
-## Architecture
-
-```
-Browser (React SPA)
-       │
-       ▼
-Backend BFF (Express, :7201)
-  ├── /auth/api/*  ──▶  Auth Service (AUTH_API_BASE_URL)
-  └── /api/*       ──▶  Main API Service (API_BASE_URL)
-```
-
-The BFF acts as a reverse proxy, forwarding all frontend requests to the appropriate upstream service. It handles:
-
-- **CORS**: Enforces allowed origins, methods, and headers centrally so the frontend does not need to deal with
-  cross-origin restrictions
-- **Request proxying**: Forwards HTTP method, body, and headers (excluding `host`) to the upstream service
-- **Cookie pass-through**: Explicitly forwards `set-cookie` headers to maintain session state
-- **Timeout enforcement**: Aborts upstream requests after 15 seconds to prevent hung connections
-- **Graceful shutdown**: Drains in-flight requests before shutting down (20-second window)
-- **Health check**: `GET /api/tests/ping` returns `{ status: 'ok', timestamp: <number> }`
 
 ## Data Flow
 
@@ -140,7 +107,7 @@ This ensures the UI always reflects the latest backend state without manual stat
 
 All network requests flow through a dedicated service layer:
 
-- Axios-based API clients pointing to the BFF (`/api/*`, `/auth/api/*`)
+- Axios-based API clients pointing to the BFF (`/api/v1/*`, `/api/auth/*`)
 - Centralized error extraction and normalization
 - Consistent request/response handling
 - Shared configuration (base URL, interceptors, headers)
@@ -170,38 +137,6 @@ This creates a clean separation:
 - Node.js 24+ (frontend), Node.js 24+ (BFF)
 - npm package manager
 
-### Backend BFF Setup
-
-The BFF lives in the `backend/` directory and must be started before the frontend.
-
-**Environment Setup**
-
-- Create a `backend/.env` file (copy from `backend/.env.example`)
-- Required variables:
-  - `API_BASE_URL` — base URL for the main API service
-  - `AUTH_API_BASE_URL` — base URL for the authentication service
-- Optional variables:
-  - `PORT` — BFF server port (default: `7201`)
-  - `CORS_ORIGINS` — comma-separated allowed origins (e.g. `http://localhost:7101`)
-  - `CORS_HEADERS` — comma-separated allowed request headers
-  - `CORS_METHODS` — comma-separated allowed HTTP methods
-
-**Start BFF development server**
-
-```bash
-cd backend
-npm install
-npm run dev
-```
-
-**Build for production**
-
-```bash
-cd backend
-npm run build   # compiles TypeScript to dist/
-npm start       # runs dist/server.js with NODE_ENV=production
-```
-
 ### Frontend Setup
 
 **Environment Setup**
@@ -217,16 +152,10 @@ npm run dev
 
 This will start the frontend and backend servers concurrently.
 The frontend will be served at `http://localhost:7101`.
-The backend will be served at `http://localhost:7201`.
 
 **Deploy to GCP App Engine**
 
-1. `npm run build`
-2. `npm run gcp:prepare`
-3. `gcloud init`
-4. `gcloud app deploy gcp/backend/app.yaml`
-5. `gcloud app deploy gcp/frontend/app.yaml`
-6. `gcloud app deploy gcp/dispatch.yaml`
+This should be coordinated with budget-application to deploy in same app-engine container
 
 ### Things to do:
 
