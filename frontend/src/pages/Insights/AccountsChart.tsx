@@ -77,7 +77,7 @@ export const AccountsChart: React.FC<AccountsChartProps> = ({
       ...defaultInsightParams,
       beginDate,
       endDate,
-      totalMonths: selectedMonth ? 7 : 0,
+      totalMonths: selectedMonth ? 7 : 12, // when month is not selected, return for a year
     }),
     [beginDate, endDate, selectedMonth],
   )
