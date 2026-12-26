@@ -21,7 +21,7 @@ import CircularProgress from '@mui/material/CircularProgress'
 import { useCreateBudget, useDeleteBudget, useReadCategories, useUpdateBudget } from '@queries'
 import { useAlertStore, useBudgetStore } from '@stores'
 import type { Budget, BudgetRequest } from '@types'
-import { extractAxiosErrorMessage, getAmountColor, getFormattedCurrency } from '@utils'
+import { extractAxiosErrorMessage, getAmountColor, getFormattedCurrency, getNumber } from '@utils'
 import React, { useMemo, useState } from 'react'
 
 interface ValidationResult {
@@ -63,11 +63,9 @@ function checkForChanges(formData: BudgetRequest, budget?: Budget | null): boole
 
   return (
     formData.categoryId.trim() !== '' ||
-    formData.budgetMonth != null ||
-    formData.budgetMonth != new Date().getMonth() + 1 ||
-    formData.budgetYear != null ||
-    formData.budgetYear != new Date().getFullYear() ||
-    formData.amount != null ||
+    formData.budgetMonth !== DefaultBudgetRequest.budgetMonth ||
+    formData.budgetYear !== DefaultBudgetRequest.budgetYear ||
+    getNumber(formData.amount) !== DefaultBudgetRequest.amount ||
     formData.notes.trim() !== ''
   )
 }

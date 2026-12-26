@@ -25,7 +25,7 @@ export const CashFlowChart: React.FC<CashFlowChartProps> = ({
   height = 450,
 }) => {
   const theme = useTheme()
-  const isMobile = useMobileStore()
+  const { isMobile } = useMobileStore()
   const chartSetting = {
     yAxis: isMobile
       ? [

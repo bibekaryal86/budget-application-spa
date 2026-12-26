@@ -20,7 +20,7 @@ export const useCreateBudget = () => {
 
     onSuccess: (createdBudget) => {
       void queryClient.invalidateQueries({
-        queryKey: ['budgets', createdBudget.data[0].budgetMonth, createdBudget.data[0].budgetYear],
+        queryKey: ['budgets', createdBudget.data[0].budgetYear, createdBudget.data[0].budgetMonth],
       })
     },
   })
@@ -32,10 +32,9 @@ export const useUpdateBudget = () => {
   return useMutation({
     mutationFn: ({ id, payload }: { id: string; payload: BudgetRequest }) => budgetService.updateBudget(id, payload),
 
-    onSuccess: (updatedBudget) => {
-      void queryClient.invalidateQueries({
-        queryKey: ['budgets', updatedBudget.data[0].budgetMonth, updatedBudget.data[0].budgetYear],
-      })
+    onSuccess: () => {
+      // the edit may have moved the budget to another month, so refresh all of them
+      void queryClient.invalidateQueries({ queryKey: ['budgets'] })
     },
   })
 }

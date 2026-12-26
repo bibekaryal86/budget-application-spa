@@ -71,7 +71,7 @@ export const AccountsChart: React.FC<AccountsChartProps> = ({
   height = 500,
 }) => {
   const theme = useTheme()
-  const isMobile = useMobileStore()
+  const { isMobile } = useMobileStore()
   const successColor = theme.palette.success.main
   const errorColor = theme.palette.error.main
 

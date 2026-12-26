@@ -1,7 +1,7 @@
 import path from 'path'
 
 import react from '@vitejs/plugin-react'
-import { defineConfig } from 'vite'
+import { defineConfig } from 'vitest/config'
 
 export default defineConfig({
   plugins: [react()],
@@ -17,6 +17,19 @@ export default defineConfig({
       '@styles': path.resolve(__dirname, 'src/styles/index.ts'),
       '@types': path.resolve(__dirname, 'src/types/index.ts'),
       '@utils': path.resolve(__dirname, 'src/utils/index.ts'),
+    },
+  },
+  test: {
+    environment: 'jsdom',
+    include: ['src/**/*.test.{ts,tsx}'],
+    setupFiles: ['src/test/setup.ts'],
+    restoreMocks: true,
+    env: {
+      VITE_PETSSVC_APPID: '99',
+    },
+    coverage: {
+      include: ['src/**/*.{ts,tsx}'],
+      exclude: ['src/test/**', 'src/**/*.test.{ts,tsx}', 'src/**/index.ts', 'src/main.tsx'],
     },
   },
   server: {

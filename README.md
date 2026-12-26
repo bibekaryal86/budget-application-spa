@@ -153,6 +153,17 @@ npm run dev
 This will start the frontend and backend servers concurrently.
 The frontend will be served at `http://localhost:7101`.
 
+**Run tests**
+
+Unit tests use Vitest and React Testing Library, and live next to the code they cover (`*.test.ts`, `*.test.tsx`).
+Shared fixtures and render helpers are in `src/test`.
+
+```bash
+npm test                # run once
+npm run test:watch      # re-run on change
+npm run test:coverage   # run once with a coverage report
+```
+
 **Deploy to GCP App Engine**
 
 This should be coordinated with budget-application to deploy in same app-engine container.
@@ -168,11 +179,8 @@ Create the jar file from the budget-application app and copy to gcp/backend dire
 
 ### Things to do:
 
-TODO
-
 - Budget Page
 - Home Page
   - Show unbudgeted but with txn
   - Show overbudget items
   - Show under budget items
-- Tests
