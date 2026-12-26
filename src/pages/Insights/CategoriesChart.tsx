@@ -20,7 +20,7 @@ interface CategoriesChartProps {
   beginDate: string
   endDate: string
   selectedMonth: number | null
-  title?: string
+  title: string
   showCard?: boolean
   height?: number
 }
@@ -88,7 +88,7 @@ export const CategoriesChart: React.FC<CategoriesChartProps> = ({
   beginDate,
   endDate,
   selectedMonth,
-  title = 'Monthly Categories Breakdown',
+  title,
   showCard = true,
   height = 50,
 }) => {

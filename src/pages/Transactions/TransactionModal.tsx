@@ -246,11 +246,11 @@ export const TransactionModal: React.FC = () => {
       }
 
       if (!item.categoryId) {
-        errors[`item-${index}-category`] = 'Category is required'
+        errors[`item-${index}-categoryId`] = 'Category is required'
       }
 
       if (!item.accountId) {
-        errors[`item-${index}-account`] = 'Account is required'
+        errors[`item-${index}-accountId`] = 'Account is required'
       }
     })
 
@@ -607,8 +607,8 @@ export const TransactionModal: React.FC = () => {
                                     {...params}
                                     label='Category'
                                     required
-                                    error={!!itemErrors[`item-${index}-category`]}
-                                    helperText={itemErrors[`item-${index}-category`]}
+                                    error={!!itemErrors[`item-${index}-categoryId`]}
+                                    helperText={itemErrors[`item-${index}-categoryId`]}
                                     size='small'
                                   />
                                 )}
@@ -629,8 +629,8 @@ export const TransactionModal: React.FC = () => {
                                     {...params}
                                     label='Account'
                                     required
-                                    error={!!itemErrors[`item-${index}-account`]}
-                                    helperText={itemErrors[`item-${index}-account`]}
+                                    error={!!itemErrors[`item-${index}-accountId`]}
+                                    helperText={itemErrors[`item-${index}-accountId`]}
                                     size='small'
                                   />
                                 )}
