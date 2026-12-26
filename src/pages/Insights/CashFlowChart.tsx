@@ -11,7 +11,7 @@ interface CashFlowChartProps {
   beginDate: string
   endDate: string
   selectedMonth: number | null
-  title?: string
+  title: string
   showCard?: boolean
   height?: number
 }
@@ -20,7 +20,7 @@ export const CashFlowChart: React.FC<CashFlowChartProps> = ({
   beginDate,
   endDate,
   selectedMonth,
-  title = 'Monthly Cash FLows',
+  title,
   showCard = true,
   height = 450,
 }) => {

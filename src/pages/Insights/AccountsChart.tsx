@@ -12,7 +12,7 @@ interface AccountsChartProps {
   beginDate: string
   endDate: string
   selectedMonth: number | null
-  title?: string
+  title: string
   showCard?: boolean
   height?: number
 }
@@ -63,7 +63,7 @@ export const AccountsChart: React.FC<AccountsChartProps> = ({
   beginDate,
   endDate,
   selectedMonth,
-  title = 'Monthly Net Worth',
+  title,
   showCard = true,
   height = 500,
 }) => {

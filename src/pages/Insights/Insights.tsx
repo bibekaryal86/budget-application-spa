@@ -87,19 +87,34 @@ export const Insights: React.FC = () => {
           <Divider sx={{ mb: 4 }} />
 
           <Box id='cash-flow-summary' sx={{ mb: 4 }}>
-            <CashFlowChart beginDate={beginDate} endDate={endDate} selectedMonth={selectedMonth} />
+            <CashFlowChart
+              beginDate={beginDate}
+              endDate={endDate}
+              selectedMonth={selectedMonth}
+              title={selectedMonth ? 'Monthly Cash Flows' : 'Yearly Cash Flows'}
+            />
           </Box>
 
           <Divider sx={{ my: 4 }} />
 
           <Box id='account-summary' sx={{ mb: 4 }}>
-            <AccountsChart beginDate={beginDate} endDate={endDate} selectedMonth={selectedMonth} />
+            <AccountsChart
+              beginDate={beginDate}
+              endDate={endDate}
+              selectedMonth={selectedMonth}
+              title={selectedMonth ? 'Monthly Net Worth' : 'Yearly Net Worth'}
+            />
           </Box>
 
           <Divider sx={{ my: 4 }} />
 
           <Box id='category-summary' sx={{ mb: 4 }}>
-            <CategoriesChart beginDate={beginDate} endDate={endDate} selectedMonth={selectedMonth} />
+            <CategoriesChart
+              beginDate={beginDate}
+              endDate={endDate}
+              selectedMonth={selectedMonth}
+              title={selectedMonth ? 'Monthly Categories Breakdown' : 'Yearly Categories Breakdown'}
+            />
           </Box>
 
           <Divider sx={{ mt: 4 }} />
