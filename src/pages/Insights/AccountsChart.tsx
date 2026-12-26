@@ -1,5 +1,6 @@
 import { Box, Paper, Typography, useTheme } from '@mui/material'
 import CircularProgress from '@mui/material/CircularProgress'
+import { ChartsTooltipContainer } from '@mui/x-charts'
 import { BarChart } from '@mui/x-charts/BarChart'
 import { LineChart } from '@mui/x-charts/LineChart'
 import { useReadAccountSummaries } from '@queries'
@@ -7,6 +8,8 @@ import { useMobileStore } from '@stores'
 import { type AccountSummary, defaultInsightParams, type InsightParams } from '@types'
 import { getFormattedCurrency } from '@utils'
 import React, { useMemo } from 'react'
+
+import { AccountsTooltip } from './AccountsTooltip.tsx'
 
 interface AccountsChartProps {
   beginDate: string
@@ -179,6 +182,7 @@ export const AccountsChart: React.FC<AccountsChartProps> = ({
                 {...chartSettings}
                 height={height - 50}
                 grid={{ vertical: false, horizontal: false }}
+                slotProps={{ tooltip: { trigger: 'none' } }}
                 sx={{
                   '& .MuiChartsAxis-root': {
                     display: 'none',
@@ -196,7 +200,11 @@ export const AccountsChart: React.FC<AccountsChartProps> = ({
                     display: 'none',
                   },
                 }}
-              />
+              >
+                <ChartsTooltipContainer trigger='axis'>
+                  <AccountsTooltip dataset={barDataset} assetsColor={successColor} worthsColor={errorColor} />
+                </ChartsTooltipContainer>
+              </LineChart>
             </Box>
           </Box>
         ) : (
